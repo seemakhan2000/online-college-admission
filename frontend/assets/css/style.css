@@ -1,0 +1,93 @@
+body {
+  padding-top: 70px;
+  background-color: #f8f9fa;
+}
+
+.hero-section {
+  background: url('../images/college.jpg') center/cover no-repeat;
+  color: white;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.card {
+  border-radius: 16px;
+}
+
+#customToastContainer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+.custom-toast {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  color: #000000;
+  border-radius: 11px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  width: 320px;
+  position: relative;
+  overflow: hidden;
+  animation: slideIn 0.3s ease, fadeOut 0.4s 3.6s forwards;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.toast-icon {
+  font-size: 0.8rem;                 
+  width: 22px;
+  height: 22px;
+  background-color: #28a745;      
+  color: #fff;                     
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+
+.toast-text {
+  flex-grow: 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.custom-toast::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  transform-origin: left;
+  animation: shrinkBar 4s linear forwards;
+}
+
+.custom-toast.success::after {
+  background-color: #28a745;
+}
+
+.custom-toast.error::after {
+  background-color: #dc3545;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes shrinkBar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
